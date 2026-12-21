@@ -11,7 +11,9 @@ These are measured in the visitor's browser at load, not written down here, beca
 | This document | `PerformanceNavigationTiming.transferSize`, falling back to `encodedBodySize`, then `decodedBodySize`. The bar is that value against a 100 KB budget. |
 | Requests | `performance.getEntriesByType('resource').length + 1`, so the document counts as one. |
 | Script | The byte length of every inline `<script>` in the document, measured with `Blob([text]).size`. There are no external scripts, so this is the entire JavaScript payload. |
-| Layout shift | Cumulative `layout-shift` entries via `PerformanceObserver`, excluding shifts within 500 ms of input (`hadRecentInput`), the standard CLS definition. |
+| Layout shift | Cumulative `layout-shift` entries via `PerformanceObserver`, excluding shifts within 500 ms of input (`hadRecentInput`), the standard CLS definition. A browser without `layout-shift` support gets `n/a`, not a zero it cannot measure. |
+
+With scripting off, the panel hides itself and one line takes its place saying it cannot measure anything. A panel of dashes under a caption claiming a measurement would be the page lying in its own first screen.
 
 A local Lighthouse run scores 100 for performance, accessibility, best practices and SEO, with CLS 0 and no render-blocking resources. The number that matters is the one your browser reports in the panel, not that run.
 

@@ -221,6 +221,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
   a[href^="http"]::after{content:" " attr(href);font-family:var(--mono);font-size:7pt;color:#555}
 }
 </style>
+<noscript><style>.panel-head,.panel{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -269,6 +270,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
     </div>
   </div>
   <p class="footnote mono" id="foot"></p>
+  <noscript><p class="footnote mono">Scripting is off, so this panel cannot measure anything. What it would have counted: one request, this document, no web font, no framework, no image, held to a budget of 100 KB.</p></noscript>
 </header>
 
 <main id="main" class="wrap">
@@ -497,7 +499,8 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
     function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms);el.textContent=fmt(to*(.5-.5*Math.cos(Math.PI*p)));if(p<1)requestAnimationFrame(step)}
     requestAnimationFrame(step);
   }
-  var cls=0,clsSeen=false;
+  var cls=0,clsSeen=false,lsOK=false;
+  try{lsOK=PerformanceObserver.supportedEntryTypes.indexOf('layout-shift')>=0}catch(e){}
   try{new PerformanceObserver(function(l){
     l.getEntries().forEach(function(e){if(!e.hadRecentInput)cls+=e.value});
     clsSeen=true;$('cls').textContent=cls.toFixed(3);
@@ -514,7 +517,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
     else{kb.textContent='cached';fill.style.width='0%'}
     $('reqs').textContent=reqs;
     $('js').textContent=bytes(js);
-    if(!clsSeen)$('cls').textContent='0.000';
+    if(!clsSeen)$('cls').textContent=lsOK?'0.000':'n/a';
     var now=new Date();
     $('stamp').textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
     var f=[];

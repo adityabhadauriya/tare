@@ -22,6 +22,7 @@ The projects: **Memora** (a Linux desktop memory app with local retrieval and ci
 - No framework, no web font, no analytics, no cookies, no tracking pixels.
 - No number that cannot be reproduced. The method behind each one is in `notes.md`.
 - No layout shift. Every measured value sits in a slot with the space already reserved.
+- No lying when something cannot run. Scripting off hides the panel and says why; a browser that cannot report layout shift gets `n/a`, not a zero.
 - Prints as a document. `Cmd/Ctrl + P` drops the panel, the pipes and the decoration, and spells out every link in full. It runs to about seven pages, and every one of them is readable.
 
 ## Running it
