@@ -12,12 +12,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Bhadauriya / tare</title>
-<meta name="description" content="Backend and AI engineer. Three projects, each with what it claims, what the run measured, and what I subtract.">
+<meta name="description" content="Full-stack and AI engineer. Three projects, each with what it claims, what the run measured, and what I subtract.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aditya Bhadauriya / tare">
 <meta property="og:description" content="A portfolio that weighs itself. Three projects, each with its measurements and its error bars.">
 <meta property="og:image" content="https://adityabhadauriya.github.io/tare/og.png">
+<meta property="og:url" content="https://adityabhadauriya.github.io/tare/">
+<link rel="canonical" href="https://adityabhadauriya.github.io/tare/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f0ea'/%3E%3Cpath d='M9 7h14M16 7v18' stroke='%2315140f' stroke-width='2.5'/%3E%3Cpath d='M9 25h14' stroke='%23a8351b' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
@@ -76,14 +78,14 @@ p.sub{margin:18px 0 0;max-width:56ch;color:var(--muted);font-size:.95rem;line-he
 .panel{border:1px solid var(--rule-strong);display:grid;grid-template-columns:repeat(4,1fr)}
 .cell{padding:15px 16px 17px;border-left:1px solid var(--rule);min-width:0}
 .cell:first-child{border-left:0}
-.cell b{display:block;font-family:var(--mono);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:500;
+.cell b{display:block;white-space:nowrap;font-family:var(--mono);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:500;
   letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.2;min-height:1.2em}
 .cell .note{display:block;font-size:.74rem;line-height:1.35;color:var(--muted);margin-top:7px}
 .track{position:relative;height:6px;margin:11px 0 9px;background:
   repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--rule)}
 .track .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.track .fill{transition:none}}
-p.footnote{margin:10px 0 0;font-size:.62rem;letter-spacing:.1em}
+p.footnote{margin:10px 0 0;font-size:.62rem;letter-spacing:.1em;min-height:1.2em}
 
 /* sections */
 section{padding-top:clamp(46px,8vw,86px)}
@@ -146,6 +148,25 @@ details.method summary::before{content:"+";color:var(--signal);font-size:.85rem;
 details.method[open] summary::before{content:"\2212"}
 details.method p{margin:10px 0 0;font-size:.86rem;line-height:1.55;color:var(--muted);max-width:62ch}
 
+/* work */
+#work-experience h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4.4vw,2.7rem);letter-spacing:-.022em;line-height:1;margin:0}
+.credits{margin-top:26px;border-top:1px solid var(--rule)}
+.cr{display:grid;grid-template-columns:8.5rem 1fr;gap:0 20px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cr p{margin:0;font-size:.92rem;line-height:1.55;max-width:70ch;text-wrap:pretty}
+.cr a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:2px}
+.cr a:hover{text-decoration-color:var(--signal)}
+.group{display:block;margin:26px 0 0}
+.scope{list-style:none;counter-reset:s;margin:24px 0 0;padding:0;border-top:1px solid var(--rule)}
+.scope li{counter-increment:s;position:relative;padding:11px 0 11px 3rem;border-bottom:1px solid var(--rule);font-size:.95rem;line-height:1.55;max-width:80ch;text-wrap:pretty}
+.scope li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.95em;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted)}
+.scope b{font-weight:600}
+.work-tech{margin:20px 0 0;font-size:.98rem;line-height:1.6;max-width:72ch;text-wrap:pretty}
+.work-items{margin-top:24px;border-top:1px solid var(--rule)}
+.wi{padding:16px 0 14px;border-bottom:1px solid var(--rule)}
+.wi h4{font-family:var(--serif);font-weight:400;font-size:1.14rem;margin:0 0 .28em;letter-spacing:-.012em}
+.wi p{margin:0;font-size:.92rem;line-height:1.55;color:var(--muted);max-width:70ch;text-wrap:pretty}
+.work-note{margin:16px 0 0;font-size:.92rem;line-height:1.55;color:var(--muted);max-width:64ch}
+.work-tare{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
 /* the rule */
 .rules{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--rule)}
 .rules li{display:grid;grid-template-columns:3rem 1fr;gap:0 16px;padding:20px 0;border-bottom:1px solid var(--rule)}
@@ -182,6 +203,9 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
   .accounts a{border-left:0}
   .accounts a:last-child{border-top:1px solid var(--rule)}
   .rules li{grid-template-columns:2.2rem 1fr;gap:0 10px}
+  .cr{grid-template-columns:1fr;gap:2px}
+  .scope li{padding-left:2.4rem}
+  .chip{white-space:normal;line-height:1.4}
   .readout{grid-template-columns:1fr 1fr}
   .readout div:nth-child(3){border-left:0}
   .readout div:nth-child(n+3){border-top:1px solid var(--rule)}
@@ -213,7 +237,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
 
 <header class="hero wrap">
   <h1>Aditya<br>Bhadauriya</h1>
-  <div class="dim" aria-hidden="true"><i></i><span class="mono">backend and AI systems</span><i></i></div>
+  <div class="dim" aria-hidden="true"><i></i><span class="mono">full-stack and AI systems</span><i></i></div>
   <p class="lede">I build systems that publish their own <em>error bars</em>.</p>
   <p class="sub">Three projects below. Each one shows what it claims, what the run actually measured, and what I subtract. The subtraction is the point: a number is only honest once you take out the weight of the container holding it.</p>
 
@@ -252,21 +276,61 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
   <section id="identity">
     <div class="sec-head"><span class="num">01</span><h2>Identity</h2><span class="fill"></span><span class="count">who this is</span></div>
     <div class="body-copy">
-      <p>I build backend systems: APIs, data paths, and the unglamorous parts that decide whether a product feels fast and correct under load. Most of the interesting work lives in the parts nobody sees, and most of the failures do too.</p>
+      <p>I work across the whole stack, and the part I care about is where the two ends have to agree: a screen that promises something, and a backend that has to mean it. Most of the interesting work sits in that seam, and most of the failures do too.</p>
       <p>The rest of my time goes into AI systems that stay honest about what they can prove. That's the thread through the three projects below: a memory app that cites its sources, a money detector that keeps the language model out of the detection, and a finance agent built to never send your data anywhere.</p>
-      <p>I'm looking for AI and backend engineering roles. If you're hiring, the two links at the bottom are the way in.</p>
+      <p>I'm looking for AI and full-stack engineering roles. If you're hiring, the two links at the bottom are the way in.</p>
+    </div>
+  </section>
+
+  <section id="work-experience">
+    <div class="sec-head"><span class="num">02</span><h2>Work</h2><span class="fill"></span><span class="count">one employer</span></div>
+    <div class="case-top" style="margin-top:20px">
+      <h3>Instahyre</h3>
+      <span class="chip">Software Engineer (Full-Stack), Outbound Team Lead &middot; December 2022 to present</span>
+    </div>
+    <p class="what">A recruiting platform. I lead the outbound team, and the job is a set of systems rather than a set of tickets: the paths that move candidates in and out of the product, the data that has to be normalised on the way through, and the reporting the business makes decisions from.</p>
+    <div class="work-items">
+      <div class="wi">
+        <h4>Ingestion: inbound mail into structured records</h4>
+        <p>A high volume of inbound mail arrives as text written by people and leaves as records the product can query. The parsing is the easy half. The other half is volume and shape: a mailbox does not send you a schema, the same fact arrives phrased five ways, and the pipeline has to be right about which candidate a message belongs to when it is wrong about nothing else.</p>
+      </div>
+      <div class="wi">
+        <h4>Reporting for growth decisions</h4>
+        <p>The quarterly business reviews behind the growth decisions: what moved, what did not, and what to do about it. Not a dashboard. A report with an argument in it, which means the numbers have to hold up when someone in the room disagrees with the conclusion.</p>
+      </div>
+    </div>
+    <span class="mono group">Around those</span>
+    <ol class="scope">
+      <li><b>Outbound pipelines</b> and a two-way sync that keeps contacts and candidates in step, in both directions, without re-sending what has already gone out.</li>
+      <li><b>A filtered candidate export</b> that runs asynchronously and emails the CSV back, returning exactly the set the admin filtered for.</li>
+      <li><b>Signup and outreach campaigns</b> that bring candidates in from external job boards, batched per job so a quiet one does not wait forever and a busy one does not spam.</li>
+      <li><b>Matching and normalisation</b> of degrees to universities and titles to job functions, over data that people typed by hand.</li>
+      <li><b>Templates</b> underneath all of it, so the mail that goes out and the pages that render it share one shape.</li>
+    </ol>
+    <p class="work-tech">The work only counts if it survives a retry, a half-finished run and a disagreement. A job that pages in keyset batches and moves its progress marker after the write, so an interrupted run resumes where it got to and a retry cannot skip records. An export that has to agree with the screen that requested it. A rule that is wrong and silent where a query is merely slow. That is the part I like, and it is the part that never shows up in a demo.</p>
+    <p class="work-note">Python and Django mostly, with React on the other side of the wire, and the queues, search and caching that go around a system of that size.</p>
+    <div class="credits">
+      <div class="cr"><span class="mono">Hackathons</span><p>5x Hackathon Winner: HackPrinceton '21, RUHacking '21, MakeUC, DYTG '22, SquareBoat '23.</p></div>
+      <div class="cr"><span class="mono">Open source</span><p>Contributed to <a href="https://github.com/0cv/herdr-mobile-relay">herdr-mobile-relay</a>, a mobile app for managing coding agents. Two merged pull requests: <a href="https://github.com/0cv/herdr-mobile-relay/pull/82">key taps queued while a send is in flight</a>, and <a href="https://github.com/0cv/herdr-mobile-relay/pull/68">Devin offered in the start-agent profiles</a>.</p></div>
+      <div class="cr"><span class="mono">Education</span><p>B.Tech in Computer Science and Engineering, Dr. A.P.J. Abdul Kalam Technical University, July 2019 to May 2023.</p></div>
+    </div>
+    <div class="work-tare">
+      <span class="mono h">Tare</span>
+      <ul class="tare">
+        <li>The specifics that are theirs stay theirs: no vendor, no internal tool, no incident, no numbers from a system I do not own. What is left is the part that generalises, which is the part worth reading anyway.</li>
+      </ul>
     </div>
   </section>
 
   <section id="work">
-    <div class="sec-head"><span class="num">02</span><h2>Case files</h2><span class="fill"></span><span class="count">3 projects</span></div>
+    <div class="sec-head"><span class="num">03</span><h2>Case files</h2><span class="fill"></span><span class="count">3 projects</span></div>
 
     <article class="case">
       <div class="case-top">
         <h3><span class="idx">01</span>Memora</h3>
         <span class="chip">Eval'd &middot; private source</span>
       </div>
-      <p class="what">A Linux desktop app that remembers what you looked at. A hotkey grabs the screen, OCR reads it, a model structures it into a memory, and the memory lands in a local index. Ask a question and the answer arrives with the capture it came from. Python, FastAPI, SQLite and FAISS, all on the machine.</p>
+      <p class="what">A Linux desktop app that remembers what you looked at. A hotkey grabs the screen, OCR reads it, a model structures it into a memory, and the memory lands in a local index. Ask a question and the answer arrives with the capture it came from. A desktop window with a hotkey on top, FastAPI underneath, SQLite and FAISS in the middle, all of it on the machine.</p>
       <ol class="pipe" aria-label="Path from a hotkey to a cited answer">
         <li>hotkey</li><li>screenshot</li><li>OCR</li><li>model structures it</li><li>SQLite + FAISS</li><li>hybrid retrieval</li><li>answer, with source</li>
       </ol>
@@ -302,7 +366,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
         <h3><span class="idx">02</span>Wapsi</h3>
         <span class="chip">Eval'd &middot; private source</span>
       </div>
-      <p class="what">Reads a bank statement and finds money the bank owes you. Failed and reversed transactions are checked against the RBI's own rules: T+1 and T+5 reversal windows, the &#8377;100 per day compensation rule, the Ombudsman's 30 and 90 day windows. Names, account numbers and UPI IDs are redacted before anything downstream sees the statement.</p>
+      <p class="what">Reads a bank statement and finds money the bank owes you. Failed and reversed transactions are checked against the RBI's own rules: T+1 and T+5 reversal windows, the &#8377;100 per day compensation rule, the Ombudsman's 30 and 90 day windows. Names, account numbers and UPI IDs are redacted before anything downstream sees the statement, and a Next.js dashboard shows what was found and which rule it broke.</p>
       <ol class="pipe" aria-label="Path from a statement to a finding">
         <li>statement</li><li>redaction</li><li>parser</li><li>deterministic detectors</li><li>RBI rules</li><li>findings</li><li class="off">language model</li>
       </ol>
@@ -363,7 +427,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
   </section>
 
   <section id="rule">
-    <div class="sec-head"><span class="num">03</span><h2>The rule</h2><span class="fill"></span><span class="count">how I work</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>The rule</h2><span class="fill"></span><span class="count">how I work</span></div>
     <ol class="rules">
       <li>
         <span class="n">01</span>
@@ -397,7 +461,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
   </section>
 
   <section id="elsewhere">
-    <div class="sec-head"><span class="num">04</span><h2>Elsewhere</h2><span class="fill"></span><span class="count">two accounts</span></div>
+    <div class="sec-head"><span class="num">05</span><h2>Elsewhere</h2><span class="fill"></span><span class="count">two accounts</span></div>
     <div class="accounts">
       <a href="https://github.com/9aditya9">
         <span class="mono">Projects</span>
@@ -419,7 +483,7 @@ footer p{margin:10px 0 0;font-size:.76rem;color:var(--muted);max-width:54ch;line
     <span class="mono">Aditya Bhadauriya</span>
     <span class="mono">tare / v1 / December 2026</span>
   </div>
-  <p>One HTML file. No framework, no web font, no analytics, no cookies, nothing loads after this document. Print it and it fits on a page. The budget and the rules are in the first comment of the source.</p>
+  <p>One HTML file. No framework, no web font, no analytics, no cookies, nothing loads after this document. Print it and it comes out as a document: no panel, no decoration, every link spelled out. The budget and the rules are in the first comment of the source.</p>
 </footer>
 
 <script>

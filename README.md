@@ -8,7 +8,13 @@ Live at https://adityabhadauriya.github.io/tare/
 
 Three projects, each in three parts: what it **claims**, what the run **measured**, and the **tare**, meaning what gets subtracted. The hero measures the page itself in the visitor's browser at load: document weight against a stated 100 KB budget, request count, inline script size, and cumulative layout shift. Nothing in that panel is typed in by hand.
 
+The work section above them is one employer, written at the level of the systems rather than the tickets: mailbox ingestion into structured records, the reporting that growth decisions come out of, and the pipelines, exports and matching around them. No vendor, no internal tool, no incident and no figure from a system he does not own appears there, which is a constraint the page states out loud in its own tare note.
+
 The projects: **Memora** (a Linux desktop memory app with local retrieval and cited answers), **Wapsi** (a deterministic detector for failed bank transactions against RBI rules), and **Ledgerlens** (a local-first personal finance agent, currently a skeleton).
+
+## Structure
+
+`01 Identity`, `02 Work`, `03 Case files`, `04 The rule`, `05 Elsewhere`. Each section header carries its number and a short counterweight on the right, the way a scale has a label and a unit.
 
 ## The rules this page is built under
 
@@ -16,7 +22,7 @@ The projects: **Memora** (a Linux desktop memory app with local retrieval and ci
 - No framework, no web font, no analytics, no cookies, no tracking pixels.
 - No number that cannot be reproduced. The method behind each one is in `notes.md`.
 - No layout shift. Every measured value sits in a slot with the space already reserved.
-- Prints to a single page. `Cmd/Ctrl + P` is the one-page version.
+- Prints as a document. `Cmd/Ctrl + P` drops the panel, the pipes and the decoration, and spells out every link in full. It runs to about seven pages, and every one of them is readable.
 
 ## Running it
 

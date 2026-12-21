@@ -15,6 +15,12 @@ These are measured in the visitor's browser at load, not written down here, beca
 
 A local Lighthouse run scores 100 for performance, accessibility, best practices and SEO, with CLS 0 and no render-blocking resources. The number that matters is the one your browser reports in the panel, not that run.
 
+## The work section
+
+There are no figures in it, and that is the point rather than an omission. The systems described are the employer's, so what appears is the shape of the work, not its metrics: no volume, no latency, no headcount, no revenue. The patterns named (keyset paging with a progress marker written after the write, an export that has to agree with the screen that requested it) are the parts that generalise to any system of that size, and they are described as technique, not as a result.
+
+**What was subtracted.** Everything specific to the employer's product, their vendors, their internal tools and their incidents. If a claim about that work could only be checked by someone inside the company, it is not on the page.
+
 ## Memora
 
 | Shown | Source |
